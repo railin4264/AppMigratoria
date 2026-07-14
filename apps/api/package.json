@@ -1,0 +1,36 @@
+{
+  "name": "@immigra-ai/api",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "seed:catalog": "tsx scripts/seed-form-catalog.ts",
+    "test:generate-i130": "tsx scripts/generate-test-i130.ts"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "^2.7.3",
+    "@prisma/client": "^5.20.0",
+    "csv-parse": "^5.5.6",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.16.0",
+    "prisma": "^5.20.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "@prisma/client@5.22.0": true,
+    "@prisma/engines@5.22.0": true,
+    "esbuild@0.28.1": true,
+    "prisma@5.22.0": true
+  }
+}

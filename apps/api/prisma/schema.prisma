@@ -1,0 +1,366 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model addresses {
+  id                 Int                 @id @default(autoincrement())
+  person_id          Int
+  address_kind       String              @db.VarChar(20)
+  in_care_of_name    String?             @db.VarChar(150)
+  street_number_name String              @db.VarChar(150)
+  unit_type          String?             @db.VarChar(3)
+  unit_number        String?             @db.VarChar(20)
+  city_or_town       String              @db.VarChar(100)
+  state              String?             @db.VarChar(2)
+  zip_code           String?             @db.VarChar(10)
+  province           String?             @db.VarChar(100)
+  postal_code        String?             @db.VarChar(20)
+  country            String              @db.VarChar(100)
+  date_from          DateTime?           @db.Date
+  date_to            DateTime?           @db.Date
+  is_current         Boolean             @default(false)
+  sequence           Int                 @db.SmallInt
+  persons            persons             @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  case_interpreters  case_interpreters[]
+  case_preparers     case_preparers[]
+
+  @@index([person_id, address_kind, sequence], map: "idx_addresses_person")
+}
+
+model beneficiary_entry_info {
+  person_id                       Int       @id
+  ever_in_us                      Boolean
+  current_class_of_admission      String?   @db.VarChar(10)
+  i94_number                      String?   @db.VarChar(20)
+  date_of_arrival                 DateTime? @db.Date
+  authorized_stay_expires         DateTime? @db.Date
+  authorized_stay_is_ds           Boolean   @default(false)
+  passport_number                 String?   @db.VarChar(20)
+  travel_document_number          String?   @db.VarChar(20)
+  passport_country_of_issuance    String?   @db.VarChar(100)
+  passport_expiration_date        DateTime? @db.Date
+  ever_in_immigration_proceedings Boolean   @default(false)
+  proceedings_type                String?   @db.VarChar(30)
+  proceedings_city                String?   @db.VarChar(100)
+  proceedings_state               String?   @db.VarChar(2)
+  proceedings_date                DateTime? @db.Date
+  adjustment_location_type        String?   @db.VarChar(20)
+  adjustment_uscis_office         String?   @db.VarChar(100)
+  consular_city                   String?   @db.VarChar(100)
+  consular_state                  String?   @db.VarChar(2)
+  consular_country                String?   @db.VarChar(100)
+  persons                         persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model beneficiary_family_members {
+  id               Int       @id @default(autoincrement())
+  beneficiary_id   Int
+  family_name      String    @db.VarChar(100)
+  given_name       String    @db.VarChar(100)
+  middle_name      String?   @db.VarChar(100)
+  relationship     String    @db.VarChar(30)
+  date_of_birth    DateTime? @db.Date
+  country_of_birth String?   @db.VarChar(100)
+  sequence         Int       @db.SmallInt
+  persons          persons   @relation(fields: [beneficiary_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model beneficiary_native_language_info {
+  person_id          Int     @id
+  native_family_name String? @db.VarChar(150)
+  native_given_name  String? @db.VarChar(150)
+  native_middle_name String? @db.VarChar(150)
+  native_address     String?
+  persons            persons @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model biographic_info {
+  person_id     Int      @id
+  ethnicity     String?  @db.VarChar(20)
+  race          String[] @db.VarChar(50)
+  height_feet   Int?     @db.SmallInt
+  height_inches Int?     @db.SmallInt
+  weight_pounds Int?     @db.SmallInt
+  eye_color     String?  @db.VarChar(20)
+  hair_color    String?  @db.VarChar(20)
+  persons       persons  @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model case_interpreters {
+  id                 Int        @id @default(autoincrement())
+  case_id            Int
+  person_id          Int?
+  business_name      String?    @db.VarChar(150)
+  language           String     @db.VarChar(50)
+  mailing_address_id Int?
+  daytime_phone      String?    @db.VarChar(20)
+  mobile_phone       String?    @db.VarChar(20)
+  email              String?    @db.VarChar(150)
+  cases              cases      @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  addresses          addresses? @relation(fields: [mailing_address_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  persons            persons?   @relation(fields: [person_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model case_participants {
+  id        Int     @id @default(autoincrement())
+  case_id   Int
+  person_id Int
+  role      String  @db.VarChar(20)
+  cases     cases   @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  persons   persons @relation(fields: [person_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([case_id, role, person_id])
+}
+
+model case_preparers {
+  id                                 Int        @id @default(autoincrement())
+  case_id                            Int
+  person_id                          Int?
+  business_name                      String?    @db.VarChar(150)
+  is_attorney_or_accredited_rep      Boolean    @default(false)
+  representation_extends_beyond_form Boolean?
+  mailing_address_id                 Int?
+  daytime_phone                      String?    @db.VarChar(20)
+  mobile_phone                       String?    @db.VarChar(20)
+  email                              String?    @db.VarChar(150)
+  volag_number                       String?    @db.VarChar(20)
+  attorney_state_bar_number          String?    @db.VarChar(20)
+  attorney_uscis_online_account      String?    @db.VarChar(20)
+  g28_attached                       Boolean    @default(false)
+  cases                              cases      @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  addresses                          addresses? @relation(fields: [mailing_address_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  persons                            persons?   @relation(fields: [person_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model cases {
+  id                           Int                     @id @default(autoincrement())
+  case_type                    String                  @default("I-130") @db.VarChar(20)
+  relationship_type            String                  @db.VarChar(20)
+  child_relationship_detail    String?                 @db.VarChar(40)
+  siblings_related_by_adoption Boolean?
+  status                       String                  @default("draft") @db.VarChar(20)
+  priority_date                DateTime?               @db.Date
+  created_at                   DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                   DateTime                @default(now()) @db.Timestamptz(6)
+  case_interpreters            case_interpreters[]
+  case_participants            case_participants[]
+  case_preparers               case_preparers[]
+  generated_documents          generated_documents[]
+  prior_petitions_filed        prior_petitions_filed[]
+  related_petitions            related_petitions[]
+  validation_findings          validation_findings[]
+}
+
+model employment_history {
+  id                 Int       @id @default(autoincrement())
+  person_id          Int
+  employer_name      String    @db.VarChar(200)
+  occupation         String?   @db.VarChar(150)
+  street_number_name String?   @db.VarChar(150)
+  unit_type          String?   @db.VarChar(3)
+  unit_number        String?   @db.VarChar(20)
+  city_or_town       String?   @db.VarChar(100)
+  state              String?   @db.VarChar(2)
+  zip_code           String?   @db.VarChar(10)
+  province           String?   @db.VarChar(100)
+  postal_code        String?   @db.VarChar(20)
+  country            String?   @db.VarChar(100)
+  date_from          DateTime? @db.Date
+  date_to            DateTime? @db.Date
+  is_outside_us      Boolean   @default(false)
+  sequence           Int       @db.SmallInt
+  persons            persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([person_id, sequence], map: "idx_employment_person")
+}
+
+model form_editions {
+  id                  Int                   @id @default(autoincrement())
+  form_code           String                @db.VarChar(20)
+  edition_date        DateTime              @db.Date
+  expiration_date     DateTime?             @db.Date
+  is_active           Boolean               @default(false)
+  superseded_date     DateTime?             @db.Date
+  source_pdf_path     String
+  checked_at          DateTime              @default(now()) @db.Timestamptz(6)
+  notes               String?
+  form_field_catalog  form_field_catalog[]
+  generated_documents generated_documents[]
+
+  @@unique([form_code, edition_date])
+}
+
+model form_field_catalog {
+  id              Int           @id @default(autoincrement())
+  form_edition_id Int
+  field_id        String
+  page_number     Int
+  part_number     Int?
+  line_number     String?       @db.VarChar(10)
+  field_type      String        @db.VarChar(20)
+  checked_value   String?
+  semantic_path   String
+  notes           String?
+  form_editions   form_editions @relation(fields: [form_edition_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([form_edition_id, field_id])
+  @@index([form_edition_id, semantic_path], map: "idx_field_catalog_semantic")
+}
+
+model generated_documents {
+  id                   Int           @id @default(autoincrement())
+  case_id              Int
+  form_edition_id      Int
+  file_path            String
+  generated_at         DateTime      @default(now()) @db.Timestamptz(6)
+  generated_by_user_id Int?
+  reviewed             Boolean       @default(false)
+  reviewed_at          DateTime?     @db.Timestamptz(6)
+  reviewed_by_user_id  Int?
+  cases                cases         @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  form_editions        form_editions @relation(fields: [form_edition_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model marital_status {
+  id                       Int       @id @default(autoincrement())
+  person_id                Int
+  times_married            Int?      @db.SmallInt
+  current_status           String    @db.VarChar(20)
+  date_of_current_marriage DateTime? @db.Date
+  marriage_place_city      String?   @db.VarChar(100)
+  marriage_place_state     String?   @db.VarChar(2)
+  marriage_place_province  String?   @db.VarChar(100)
+  marriage_place_country   String?   @db.VarChar(100)
+  persons                  persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model parents {
+  id                   Int       @id @default(autoincrement())
+  person_id            Int
+  parent_number        Int       @db.SmallInt
+  family_name          String?   @db.VarChar(100)
+  given_name           String?   @db.VarChar(100)
+  middle_name          String?   @db.VarChar(100)
+  date_of_birth        DateTime? @db.Date
+  sex                  String?   @db.Char(1)
+  country_of_birth     String?   @db.VarChar(100)
+  city_of_residence    String?   @db.VarChar(100)
+  country_of_residence String?   @db.VarChar(100)
+  persons              persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([person_id, parent_number])
+}
+
+model person_other_names {
+  id          Int     @id @default(autoincrement())
+  person_id   Int
+  family_name String? @db.VarChar(100)
+  given_name  String? @db.VarChar(100)
+  middle_name String? @db.VarChar(100)
+  sequence    Int     @default(1) @db.SmallInt
+  persons     persons @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model persons {
+  id                               Int                               @id @default(autoincrement())
+  family_name                      String                            @db.VarChar(100)
+  given_name                       String                            @db.VarChar(100)
+  middle_name                      String?                           @db.VarChar(100)
+  date_of_birth                    DateTime?                         @db.Date
+  country_of_birth                 String?                           @db.VarChar(100)
+  city_of_birth                    String?                           @db.VarChar(100)
+  sex                              String?                           @db.Char(1)
+  a_number                         String?                           @db.VarChar(9)
+  uscis_online_account             String?                           @db.VarChar(20)
+  ssn                              String?                           @db.VarChar(9)
+  created_at                       DateTime                          @default(now()) @db.Timestamptz(6)
+  addresses                        addresses[]
+  beneficiary_entry_info           beneficiary_entry_info?
+  beneficiary_family_members       beneficiary_family_members[]
+  beneficiary_native_language_info beneficiary_native_language_info?
+  biographic_info                  biographic_info?
+  case_interpreters                case_interpreters[]
+  case_participants                case_participants[]
+  case_preparers                   case_preparers[]
+  employment_history               employment_history[]
+  marital_status                   marital_status[]
+  parents                          parents[]
+  person_other_names               person_other_names[]
+  petitioner_immigration_status    petitioner_immigration_status?
+  spouses                          spouses[]
+}
+
+model petitioner_immigration_status {
+  person_id                      Int       @id
+  status_type                    String    @db.VarChar(20)
+  citizenship_acquired_through   String?   @db.VarChar(20)
+  has_naturalization_certificate Boolean?
+  certificate_number             String?   @db.VarChar(30)
+  certificate_place_of_issuance  String?   @db.VarChar(100)
+  certificate_date_of_issuance   DateTime? @db.Date
+  lpr_class_of_admission         String?   @db.VarChar(10)
+  lpr_date_of_admission          DateTime? @db.Date
+  lpr_place_of_admission_city    String?   @db.VarChar(100)
+  lpr_place_of_admission_state   String?   @db.VarChar(2)
+  lpr_gained_through_marriage    Boolean?
+  persons                        persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model prior_petitions_filed {
+  id                    Int       @id @default(autoincrement())
+  case_id               Int
+  filed_for_family_name String?   @db.VarChar(100)
+  filed_for_given_name  String?   @db.VarChar(100)
+  filed_for_middle_name String?   @db.VarChar(100)
+  filed_city            String?   @db.VarChar(100)
+  filed_state           String?   @db.VarChar(2)
+  date_filed            DateTime? @db.Date
+  result                String?   @db.VarChar(30)
+  cases                 cases     @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model related_petitions {
+  id                   Int     @id @default(autoincrement())
+  case_id              Int
+  relative_family_name String  @db.VarChar(100)
+  relative_given_name  String  @db.VarChar(100)
+  relative_middle_name String? @db.VarChar(100)
+  relationship         String  @db.VarChar(30)
+  sequence             Int     @db.SmallInt
+  cases                cases   @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model spouses {
+  id                  Int       @id @default(autoincrement())
+  person_id           Int
+  family_name         String    @db.VarChar(100)
+  given_name          String    @db.VarChar(100)
+  middle_name         String?   @db.VarChar(100)
+  date_marriage_ended DateTime? @db.Date
+  sequence            Int       @db.SmallInt
+  persons             persons   @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([person_id, sequence], map: "idx_spouses_person")
+}
+
+model validation_findings {
+  id                  Int       @id @default(autoincrement())
+  case_id             Int
+  severity            String    @db.VarChar(10)
+  category            String    @db.VarChar(40)
+  description         String
+  related_table       String?   @db.VarChar(60)
+  related_id          Int?
+  status              String    @default("open") @db.VarChar(20)
+  resolved_by_user_id Int?
+  resolved_at         DateTime? @db.Timestamptz(6)
+  resolution_note     String?
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  cases               cases     @relation(fields: [case_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
