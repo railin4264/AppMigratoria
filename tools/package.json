@@ -12,7 +12,12 @@
   "type": "commonjs",
   "dependencies": {
     "@cantoo/pdf-lib": "^2.7.3",
+    "@napi-rs/canvas": "^1.0.2",
+    "canvas": "^3.2.3",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38"
+  },
+  "allowScripts": {
+    "canvas@3.2.3": true
   }
 }

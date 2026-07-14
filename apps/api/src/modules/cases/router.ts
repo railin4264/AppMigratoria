@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { fillI130 } from '../pdf-fill/fillI130';
+import { validateCase } from '../ai-validation/validateCase';
 
 const prisma = new PrismaClient();
 export const casesRouter = Router();
@@ -181,5 +182,16 @@ casesRouter.post('/:id/generate-i130', async (req, res) => {
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'No se pudo generar el PDF' });
+  }
+});
+
+casesRouter.post('/:id/validate', async (req, res) => {
+  const caseId = Number(req.params.id);
+  try {
+    const findings = await validateCase(prisma, caseId);
+    res.json({ findings });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'No se pudo validar el caso' });
   }
 });

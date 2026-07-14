@@ -15,6 +15,7 @@
     "test:generate-i130": "tsx scripts/generate-test-i130.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.111.0",
     "@cantoo/pdf-lib": "^2.7.3",
     "@prisma/client": "^5.20.0",
     "csv-parse": "^5.5.6",
