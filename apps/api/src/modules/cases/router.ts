@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { fillI130 } from '../pdf-fill/fillI130';
+import { fillI130A } from '../pdf-fill/fillI130A';
 import { validateCase } from '../ai-validation/validateCase';
 
 const prisma = new PrismaClient();
@@ -182,6 +183,19 @@ casesRouter.post('/:id/generate-i130', async (req, res) => {
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'No se pudo generar el PDF' });
+  }
+});
+
+casesRouter.post('/:id/generate-i130a', async (req, res) => {
+  const caseId = Number(req.params.id);
+  try {
+    const { bytes } = await fillI130A(prisma, caseId);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="i-130a_case-${caseId}.pdf"`);
+    res.send(Buffer.from(bytes));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'No se pudo generar el I-130A' });
   }
 });
 

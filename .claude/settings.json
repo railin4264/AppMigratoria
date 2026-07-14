@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(node extract_labels.js \"../forms/i-130a.pdf\" \"1,2\")",
+      "Bash(node render_page.js \"../forms/i-130a.pdf\" \"1,2\" \"../generated/render\")",
+      "Bash(awk -F, '$2==2' i130_catalog.csv)",
+      "Bash(sort -t, -k1,1n)",
+      "Bash(awk -F, '{print $1\",\"$3\",\"$4\",\"$5\",\"$6}')",
+      "Bash(awk -F, '$2==4' i130_catalog.csv)",
+      "Bash(awk -F, '$1>=9' i130_catalog.csv)",
+      "Bash(awk -F, '{print $1\",\"$2\",\"$3\",\"$4\",\"$5\",\"$6}')",
+      "Bash(awk -F, '$2==3' i130_catalog.csv)",
+      "Bash(awk -F, '$2==\"\"' i130_catalog.csv)",
+      "Bash(awk -F, '$2==5' i130_catalog.csv)"
+    ]
+  }
+}
