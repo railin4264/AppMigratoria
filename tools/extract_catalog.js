@@ -37,7 +37,10 @@ async function main() {
         type = 'choice';
       }
 
-      const partLine = fieldId.match(/Pt(\d+)Line(\d+[a-zA-Z]?)/i) || fieldId.match(/Line(\d+[a-zA-Z]?)/i);
+      // El sufijo de línea (4a, 12b) siempre es minúscula en los formularios USCIS;
+      // usar [A-Z]? aquí se comía la primera letra de palabras en PascalCase como
+      // "...Line1Checkbox" (lo leía como línea "1C").
+      const partLine = fieldId.match(/Pt(\d+)Line(\d+[a-z]?)/) || fieldId.match(/Line(\d+[a-z]?)/);
       let part = '', line = '';
       if (partLine) {
         if (partLine.length === 3) { part = partLine[1]; line = partLine[2]; }
@@ -47,7 +50,7 @@ async function main() {
       const segments = fieldId.split('.');
       const last = segments[segments.length - 1];
       const noIndex = last.replace(/\[\d+\]$/, '');
-      const afterLine = noIndex.replace(/^Pt\d+Line\d+[a-zA-Z]?_?/i, '').replace(/^Line\d+[a-zA-Z]?_?/i, '');
+      const afterLine = noIndex.replace(/^Pt\d+Line\d+[a-z]?_?/, '').replace(/^Line\d+[a-z]?_?/, '');
       const rawName = afterLine || noIndex;
       const semantic = rawName
         .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
@@ -70,6 +73,27 @@ async function main() {
         checked_value: checkedValue,
       });
     }
+  }
+
+  // Desambigua campos de texto que se repiten dentro del mismo (part,line,semantic_name):
+  // puede ser una fila realmente distinta de un bloque repetible (cónyuge 1 vs 2,
+  // hijo 1 vs 2) o el espejo de identidad en la página de firma. En ambos casos
+  // necesitan un semantic_name único para poder direccionarse por separado;
+  // los checkboxes/radio (unit, eye_color, marital_status...) no se tocan porque
+  // esos se distinguen por checked_value, no por repetición de fila.
+  const dupGroups = new Map();
+  for (const r of rows) {
+    if (r.type !== 'text' || r.semantic_name.includes('bar_code')) continue;
+    const key = `${r.part}|${r.line}|${r.semantic_name}`;
+    if (!dupGroups.has(key)) dupGroups.set(key, []);
+    dupGroups.get(key).push(r);
+  }
+  for (const group of dupGroups.values()) {
+    if (group.length < 2) continue;
+    group.sort((a, b) => (Number(a.page) - Number(b.page)) || a.field_id.localeCompare(b.field_id));
+    group.forEach((r, i) => {
+      if (i > 0) r.semantic_name = `${r.semantic_name}_${i + 1}`;
+    });
   }
 
   const header = 'page,part,line,semantic_name,type,field_id,checked_value';

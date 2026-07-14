@@ -253,7 +253,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 6,4,16b,given_name,text,form1[0].#subform[5].Pt4Line16b_GivenName[0],
 6,4,16c,middle_name,text,form1[0].#subform[5].Pt4Line16c_MiddleName[0],
 6,4,17,date_marriage_ended,text,form1[0].#subform[5].Pt4Line17_DateMarriageEnded[0],
-6,4,17,date_marriage_ended,text,form1[0].#subform[5].Pt4Line17_DateMarriageEnded[1],
+6,4,17,date_marriage_ended_2,text,form1[0].#subform[5].Pt4Line17_DateMarriageEnded[1],
 6,4,31,relationship,text,form1[0].#subform[5].Pt4Line31_Relationship[0],
 6,4,30a,family_name,text,form1[0].#subform[5].Pt4Line30a_FamilyName[0],
 6,4,30b,given_name,text,form1[0].#subform[5].Pt4Line30b_GivenName[0],
@@ -286,7 +286,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 7,4,46b,given_name,text,form1[0].#subform[6].Pt4Line46b_GivenName[0],
 7,4,46c,middle_name,text,form1[0].#subform[6].Pt4Line46c_MiddleName[0],
 7,4,47,relationship,text,form1[0].#subform[6].Pt4Line47_Relationship[0],
-7,4,49,country_of_birth,text,form1[0].#subform[6].Pt4Line49_CountryOfBirth[1],
+7,4,49,country_of_birth_2,text,form1[0].#subform[6].Pt4Line49_CountryOfBirth[1],
 7,4,48,date_of_birth,text,form1[0].#subform[6].Pt4Line48_DateOfBirth[0],
 7,4,20,yes,checkbox,form1[0].#subform[6].Pt4Line20_Yes[0],/Y
 7,4,20,no,checkbox,form1[0].#subform[6].Pt4Line20_No[0],/Y
@@ -372,8 +372,8 @@ page,part,line,semantic_name,type,field_id,checked_value
 9,4,8b,given_name,text,form1[0].#subform[8].Pt4Line8b_GivenName[0],
 9,4,8a,family_name,text,form1[0].#subform[8].Pt4Line8a_FamilyName[0],
 9,4,9,relationship,text,form1[0].#subform[8].Pt4Line9_Relationship[0],
-9,6,1C,heckbox,checkbox,form1[0].#subform[8].Pt6Line1Checkbox[0],/A
-9,6,1C,heckbox,checkbox,form1[0].#subform[8].Pt6Line1Checkbox[1],/B
+9,6,1,checkbox,checkbox,form1[0].#subform[8].Pt6Line1Checkbox[0],/A
+9,6,1,checkbox,checkbox,form1[0].#subform[8].Pt6Line1Checkbox[1],/B
 9,6,1b,language,text,form1[0].#subform[8].Pt6Line1b_Language[0],
 9,6,2,checkbox,checkbox,form1[0].#subform[8].Pt6Line2_Checkbox[0],/C
 9,6,2,representative_name,text,form1[0].#subform[8].Pt6Line2_RepresentativeName[0],
@@ -425,7 +425,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 11,8,8a,signature,text,form1[0].#subform[10].Pt8Line8a_Signature[0],
 11,8,8b,dateof_signature,text,form1[0].#subform[10].Pt8Line8b_DateofSignature[0],
 12,,,pdf417_bar_code1,text,form1[0].#pageSet[0].Page1[11].PDF417BarCode1[0],
-12,2,1,alien_number,text,form1[0].#subform[11].Pt2Line1_AlienNumber[1],
+12,2,1,alien_number_2,text,form1[0].#subform[11].Pt2Line1_AlienNumber[1],
 12,9,3a,page_number,text,form1[0].#subform[11].Pt9Line3a_PageNumber[0],
 12,9,3b,part_number,text,form1[0].#subform[11].Pt9Line3b_PartNumber[0],
 12,9,3c,item_number,text,form1[0].#subform[11].Pt9Line3c_ItemNumber[0],
@@ -440,9 +440,9 @@ page,part,line,semantic_name,type,field_id,checked_value
 12,9,6a,page_number,text,form1[0].#subform[11].Pt9Line6a_PageNumber[0],
 12,9,6b,part_number,text,form1[0].#subform[11].Pt9Line6b_PartNumber[0],
 12,9,6c,item_number,text,form1[0].#subform[11].Pt9Line6c_ItemNumber[0],
-12,2,4a,family_name,text,form1[0].#subform[11].Pt2Line4a_FamilyName[1],
-12,2,4b,given_name,text,form1[0].#subform[11].Pt2Line4b_GivenName[1],
-12,2,4c,middle_name,text,form1[0].#subform[11].Pt2Line4c_MiddleName[1],
+12,2,4a,family_name_2,text,form1[0].#subform[11].Pt2Line4a_FamilyName[1],
+12,2,4b,given_name_2,text,form1[0].#subform[11].Pt2Line4b_GivenName[1],
+12,2,4c,middle_name_2,text,form1[0].#subform[11].Pt2Line4c_MiddleName[1],
 12,9,6d,additional_info,text,form1[0].#subform[11].Pt9Line6d_AdditionalInfo[0],
 12,9,5d,additional_info,text,form1[0].#subform[11].Pt9Line5d_AdditionalInfo[0],
 12,9,9a,page_number,text,form1[0].#subform[11].Pt9Line9a_PageNumber[0],

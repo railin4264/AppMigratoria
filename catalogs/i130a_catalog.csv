@@ -49,7 +49,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 2,1,9a,date_from,text,form1[0].#subform[1].Pt1Line9a_DateFrom[0],
 2,1,10,given_name,text,form1[0].#subform[1].Pt1Line10_GivenName[0],
 2,1,10,middle_name,text,form1[0].#subform[1].Pt1Line10_MiddleName[0],
-2,1,12C,ity_town_of_birth,text,form1[0].#subform[1].Pt1Line12CityTownOfBirth[0],
+2,1,12,city_town_of_birth,text,form1[0].#subform[1].Pt1Line12CityTownOfBirth[0],
 2,1,14,countryof_birth,text,form1[0].#subform[1].Pt1Line14_CountryofBirth[0],
 2,1,15,countryof_residence,text,form1[0].#subform[1].Pt1Line15_CountryofResidence[0],
 2,1,13,countryof_birth,text,form1[0].#subform[1].Pt1Line13_CountryofBirth[0],
@@ -102,7 +102,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 3,2,8b,date_to,text,form1[0].#subform[2].Pt2Line8b_DateTo[0],
 3,3,4a,date_from,text,form1[0].#subform[2].Pt3Line4a_DateFrom[0],
 3,3,4b,date_to,text,form1[0].#subform[2].Pt3Line4b_DateTo[0],
-3,4,1C,heckbox,checkbox,form1[0].#subform[2].Pt4Line1Checkbox[0],/B
+3,4,1,checkbox,checkbox,form1[0].#subform[2].Pt4Line1Checkbox[0],/B
 3,4,1b,language,text,form1[0].#subform[2].Pt4Line1b_Language[0],
 3,,,pt4_checkbox,checkbox,form1[0].#subform[2].Pt4_Checkbox[0],/C
 3,4,2,representative_name,text,form1[0].#subform[2].Pt4Line2_RepresentativeName[0],
@@ -120,7 +120,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 3,3,2e,zip_code,text,form1[0].#subform[2].Pt3Line2e_ZipCode[0],
 3,3,2d,state,choice,form1[0].#subform[2].Pt3Line2d_State[0],
 3,3,2h,country,text,form1[0].#subform[2].Pt3Line2h_Country[0],
-3,4,1C,heckbox,checkbox,form1[0].#subform[2].Pt4Line1Checkbox[1],/A
+3,4,1,checkbox,checkbox,form1[0].#subform[2].Pt4Line1Checkbox[1],/A
 3,4,6b,dateof_signature,text,form1[0].#subform[2].Pt4Line6b_DateofSignature[0],
 3,4,6a,signature,text,form1[0].#subform[2].Pt4Line6a_Signature[0],
 4,,,pdf417_bar_code1,text,form1[0].#pageSet[0].Page1[3].PDF417BarCode1[0],
@@ -146,7 +146,7 @@ page,part,line,semantic_name,type,field_id,checked_value
 4,6,1a,preparer_family_name,text,form1[0].#subform[3].Pt6Line1a_PreparerFamilyName[0],
 4,5,4,interpreter_daytime_telephone,text,form1[0].#subform[3].Pt5Line4_InterpreterDaytimeTelephone[0],
 4,5,5,email,text,form1[0].#subform[3].Pt5Line5_Email[0],
-4,5,4,interpreter_daytime_telephone,text,form1[0].#subform[3].Pt5Line4_InterpreterDaytimeTelephone[1],
+4,5,4,interpreter_daytime_telephone_2,text,form1[0].#subform[3].Pt5Line4_InterpreterDaytimeTelephone[1],
 4,6,3c,city_or_town,text,form1[0].#subform[3].Pt6Line3c_CityOrTown[0],
 4,6,3a,street_number_name,text,form1[0].#subform[3].Pt6Line3a_StreetNumberName[0],
 4,6,3b,unit,checkbox,form1[0].#subform[3].Pt6Line3b_Unit[0],/APT
@@ -183,13 +183,13 @@ page,part,line,semantic_name,type,field_id,checked_value
 6,7,6a,page_number,text,form1[0].#subform[5].Pt7Line6a_PageNumber[0],
 6,7,6b,part_number,text,form1[0].#subform[5].Pt7Line6b_PartNumber[0],
 6,7,6c,item_number,text,form1[0].#subform[5].Pt7Line6c_ItemNumber[0],
-6,1,3a,family_name,text,form1[0].#subform[5].Pt1Line3a_FamilyName[1],
-6,1,3b,given_name,text,form1[0].#subform[5].Pt1Line3b_GivenName[1],
-6,1,3c,middle_name,text,form1[0].#subform[5].Pt1Line3c_MiddleName[1],
+6,1,3a,family_name_2,text,form1[0].#subform[5].Pt1Line3a_FamilyName[1],
+6,1,3b,given_name_2,text,form1[0].#subform[5].Pt1Line3b_GivenName[1],
+6,1,3c,middle_name_2,text,form1[0].#subform[5].Pt1Line3c_MiddleName[1],
 6,7,6d,additional_info,text,form1[0].#subform[5].Pt7Line6d_AdditionalInfo[0],
 6,7,5d,additional_info,text,form1[0].#subform[5].Pt7Line5d_AdditionalInfo[0],
 6,7,7a,page_number,text,form1[0].#subform[5].Pt7Line7a_PageNumber[0],
 6,7,7b,part_number,text,form1[0].#subform[5].Pt7Line7b_PartNumber[0],
 6,7,7c,item_number,text,form1[0].#subform[5].Pt7Line7c_ItemNumber[0],
 6,7,7d,additional_info,text,form1[0].#subform[5].Pt7Line7d_AdditionalInfo[0],
-6,1,1,alien_number,text,form1[0].#subform[5].Pt1Line1_AlienNumber[1],
+6,1,1,alien_number_2,text,form1[0].#subform[5].Pt1Line1_AlienNumber[1],
